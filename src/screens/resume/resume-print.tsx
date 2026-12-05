@@ -1,10 +1,10 @@
-import type { Dictionary } from "@/i18n/dictionaries";
-import { EXPERIENCE_DATA, RESUME_CONTACT, STACK_GROUPS, type ExperienceId, type StackGroupId } from "@/i18n/resume-data";
+import type { StackGroupId } from "@/i18n/resume-data";
+import type { ResumeView } from "@/lib/cms/content";
 import { techIcon } from "../components/tech-icons";
 import { TodoText } from "../components/todo-text";
 import { PrintPhone } from "./print-phone";
 
-type T = Dictionary["resume"];
+type T = ResumeView;
 
 const name = (item: string) => techIcon(item)?.title ?? item;
 
@@ -37,10 +37,10 @@ export function ResumePrint({ t }: { t: T }) {
         <p className="text-[20pt] font-bold leading-tight text-neutral-950">{t.name}</p>
         <p className="text-[12pt] font-bold text-orange-700">{t.role}</p>
         <p className="mt-2 text-[9.5pt] text-neutral-700">
-          {t.location}<PrintPhone label={L.phone} /> | E-mail: {RESUME_CONTACT.email}
+          {t.location}<PrintPhone label={L.phone} /> | E-mail: {t.contact.email}
         </p>
         <p className="text-[9.5pt] text-neutral-700">
-          LinkedIn: {RESUME_CONTACT.linkedin} | GitHub: {RESUME_CONTACT.github}
+          LinkedIn: {t.contact.linkedin} | GitHub: {t.contact.github}
         </p>
       </header>
 
@@ -49,7 +49,7 @@ export function ResumePrint({ t }: { t: T }) {
 
       <H2>{L.experience}</H2>
       {t.experience.map((job, i) => {
-        const data = EXPERIENCE_DATA[job.id as ExperienceId];
+        const data = job;
         // Cargos seguidos na mesma empresa: a stack aparece só uma vez, no último
         const showStack = t.experience[i + 1]?.company !== job.company;
         return (
@@ -78,9 +78,9 @@ export function ResumePrint({ t }: { t: T }) {
 
       <H2>{L.skills}</H2>
       <ul className="list-none">
-        {(Object.keys(STACK_GROUPS) as StackGroupId[]).map((g) => (
+        {(Object.keys(t.stackItems) as StackGroupId[]).filter((g) => t.stackItems[g].length > 0).map((g) => (
           <li key={g}>
-            <strong className="text-neutral-950">{t.stackGroups[g]}:</strong> {STACK_GROUPS[g].map(name).join(", ")}
+            <strong className="text-neutral-950">{t.stackGroups[g]}:</strong> {t.stackItems[g].map(name).join(", ")}
           </li>
         ))}
       </ul>

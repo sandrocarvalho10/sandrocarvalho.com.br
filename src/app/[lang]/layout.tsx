@@ -5,6 +5,7 @@ import { archivo } from "@/fonts/index"
 import { ParticleBackground } from "@/screens/components/particle-background"
 import { htmlLang, isLocale, localePath, locales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
+import { getSiteSettings } from '@/lib/cms/content'
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -17,11 +18,14 @@ export const dynamicParams = false
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params
   if (!isLocale(lang)) return {}
-  const t = getDictionary(lang).meta
+  const dict = getDictionary(lang)
+  const t = dict.meta
+  // Título/descrição padrão podem ser trocados no Payload (Configurações do site)
+  const settings = await getSiteSettings(lang, dict)
 
   return {
-    title: t.title,
-    description: t.description,
+    title: settings.title,
+    description: settings.description,
     metadataBase: new URL('https://sandrocarvalho.com.br'),
     icons: {
       icon: '/icon/favicon-16x16.png',
@@ -31,8 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: Object.fromEntries(locales.map((l) => [htmlLang[l], localePath(l, '/')])),
     },
     openGraph: {
-      title: t.title,
-      description: t.description,
+      title: settings.title,
+      description: settings.description,
       url: localePath(lang, '/'),
       siteName: 'Sandro Carvalho',
       locale: t.ogLocale,
@@ -41,8 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: t.title,
-      description: t.description,
+      title: settings.title,
+      description: settings.description,
     },
     other: {
       'msapplication-TileColor': '#FF8C00',

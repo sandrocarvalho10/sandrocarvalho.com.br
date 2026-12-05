@@ -62,7 +62,7 @@ app/layout.tsx  (Server Component)
     └── Footer
 ```
 
-- A página é 100% estática: não há fetch, API routes nem variáveis de ambiente. No `next build` ela é pré-renderizada (SSG).
+- Conteúdo vem do Payload (`src/lib/cms`, ver [CMS.md](./CMS.md)) com fallback para os arquivos estáticos. Páginas pré-renderizadas no build com ISR de 1 h + revalidação sob demanda (`/api/revalidate`). Blog: `/blog`, `/blog/<slug>`, `/blog/categoria/<slug>`.
 - Client Components: `Header`, `ParticleBackground`, `AnimatedCard` e os cards com animação GSAP própria (avatar, contato). O `Hero` (Canvas R3F) também é `'use client'`, mas não é importado em nenhum lugar.
 - Os cards de conteúdo usam o wrapper `AnimatedCard` (`screens/components/animated-card.tsx`): entrada animada, tilt 3D e spotlight que segue o cursor.
 
@@ -88,7 +88,7 @@ Resultado medido (imagens da home): **8,2 MB → ~196 KB**.
 
 - `layout.tsx` exporta `metadata` (title, description, Open Graph, Twitter `summary_large_image`, `metadataBase`) e `viewport.themeColor`.
 - `opengraph-image.tsx` gera um PNG de 1200×630 em tempo de build: lê `public/avatar_contact.png` com `fs` e o embute em base64.
-- Não há `sitemap.ts`, `robots.ts` nem JSON-LD.
+- `app/sitemap.ts` e `app/robots.ts` (com posts e estudos de caso); JSON-LD `BlogPosting` nos posts.
 
 ## Estilo
 
@@ -111,5 +111,5 @@ Resultado medido (imagens da home): **8,2 MB → ~196 KB**.
 - **Versão PDF**: `src/screens/resume/resume-print.tsx`, que só aparece na impressão. Layout pensado para ATS: uma coluna, Arial, datas MM/AAAA, títulos de seção convencionais.
 - PDFs ficam em `public/curriculo/` (um por idioma). **Ao mudar o conteúdo, regenere**: abra `/curriculo`, `/en/curriculo` e `/es/curriculo` no Chrome, use Ctrl+P → "Salvar como PDF" (A4, sem cabeçalhos/rodapés) e substitua os arquivos.
 - O telefone aparece só no PDF: não está no HTML da página pública; é inserido no cliente apenas na versão de impressão (`print-phone.tsx`).
-- Dados editáveis: projetos em `src/data/projects.ts`, estudos de caso em `src/data/case-studies.ts` (página `/projetos/<slug>`), tecnologias da home em `src/data/tech-stack.ts`, flags (ex.: Blog no menu) em `src/config/features.ts`.
+- Dados editáveis: no Payload (ver [CMS.md](./CMS.md)). `src/data/*` e `src/i18n/*` são o conteúdo padrão quando a API não está disponível.
 - Conteúdo pendente usa o marcador `[TODO: ...]`, destacado na página pelo componente `TodoText`.

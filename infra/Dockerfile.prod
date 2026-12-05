@@ -33,6 +33,13 @@ COPY . .
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# API do Payload: o build já busca o conteúdo (páginas estáticas + ISR) e o
+# next.config.js libera as imagens desses domínios. Vazio = conteúdo estático.
+ARG CMS_URL=""
+ARG CMS_MEDIA_URL="https://storage.sandrocarvalho.com.br"
+ENV CMS_URL=$CMS_URL
+ENV CMS_MEDIA_URL=$CMS_MEDIA_URL
+
 RUN npm run build || yarn build || pnpm build
 
 # =========================

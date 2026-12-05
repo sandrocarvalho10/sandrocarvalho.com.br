@@ -1,4 +1,3 @@
-import { FEATURED_TECH } from "@/data/tech-stack";
 import { techIcon } from "./tech-icons";
 
 /**
@@ -8,10 +7,10 @@ import { techIcon } from "./tech-icons";
  * Em repouso os ícones ficam discretos; quando o card pai (`group/reveal`,
  * ver AsciiReveal) está revelado, ganham a cor da marca.
  */
-export function TechHighlights() {
+export function TechHighlights({ items }: { items: string[] }) {
   return (
     <ul aria-hidden className="absolute inset-x-6 top-20 bottom-8 grid grid-cols-2 content-center gap-x-4 gap-y-6">
-      {FEATURED_TECH.map((slug, i) => {
+      {items.map((slug, i) => {
         const icon = techIcon(slug);
         if (!icon) return null;
         return (

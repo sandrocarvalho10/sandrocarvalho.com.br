@@ -28,12 +28,12 @@ export const projectButtonClass = { primary: primaryBtn, secondary: secondaryBtn
  * seta a 45° para "Ver site" / "Ler estudo de caso", logo do GitHub para "Código".
  * Fundo escuro translúcido para aparecer tanto sobre prints claros quanto escuros.
  */
-const cornerBtn =
+export const cornerBtn =
   "group/corner grid size-12 place-items-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-md " +
   "transition-[background-color,color,scale] duration-300 hover:scale-105 hover:bg-white hover:text-[#131311] " +
   "outline-none focus-visible:ring-2 focus-visible:ring-amber-300";
 
-function CornerArrow() {
+export function CornerArrow() {
   return (
     <ArrowRight
       aria-hidden
@@ -251,9 +251,9 @@ export function CardCaseStudy({ study, lang, t }: { study: CaseStudy; lang: Loca
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute -top-24 -left-24 h-[350px] w-[350px] rounded-full bg-cyan-500/25 blur-[120px]" />
         <div className="absolute -bottom-20 -right-20 h-[300px] w-[300px] rounded-full bg-blue-600/25 blur-[120px]" />
-        {/* "X" gigante, decorativo */}
+        {/* Letra gigante, decorativa (última letra do nome: o "X" do Shield-X) */}
         <span className="absolute -right-6 -top-16 select-none text-[16rem] font-extrabold leading-none text-white/[0.03] md:text-[22rem]">
-          X
+          {study.name.trim().slice(-1).toUpperCase()}
         </span>
       </div>
 

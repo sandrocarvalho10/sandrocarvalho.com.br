@@ -6,9 +6,10 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { projectButtonClass } from "./card-project";
 
 type T = Dictionary["hero"];
+type Contact = { linkedin: string; github: string };
 
 
-function CardHeader({ t }: { t: T }) {
+function CardHeader({ t, contact }: { t: T; contact: Contact }) {
 
     return (
         <div className="w-full flex items-center justify-between ">
@@ -29,13 +30,13 @@ function CardHeader({ t }: { t: T }) {
 
             </div>
             <div className="flex gap-3 items-center">
-                <Link href="https://linkedin.com/in/sandro-carvalho-dev"
+                <Link href={contact.linkedin}
                     aria-label={t.linkedin}
                     className="cursor-pointer group p-2 rounded-md hover:bg-[#0a66c2] transition-all duration-200 ease-in"
                     target="_blank" rel="noopener noreferrer">
                     <LinkedinIcon className="group-hover:fill-white" />
                 </Link>
-                <Link href="https://github.com/sandrocarvalho10" target="_blank" rel="noopener noreferrer"
+                <Link href={contact.github} target="_blank" rel="noopener noreferrer"
                     aria-label={t.github}
                     className="cursor-pointer group p-2 rounded-full hover:bg-black duration-200 ease-in"
                 >
@@ -72,7 +73,7 @@ function CardContent({ t, resumePdf }: { t: T; resumePdf: string }) {
     )
 }
 
-export function CardAnimated({ t, resumePdf }: { t: T; resumePdf: string }) {
+export function CardAnimated({ t, resumePdf, contact }: { t: T; resumePdf: string; contact: Contact }) {
     return (
         <AnimatedCard
             glowColor="245, 179, 76"
@@ -92,7 +93,7 @@ export function CardAnimated({ t, resumePdf }: { t: T; resumePdf: string }) {
                     />
                 </div>
             </div>
-            <CardHeader t={t} />
+            <CardHeader t={t} contact={contact} />
             <CardContent t={t} resumePdf={resumePdf} />
         </AnimatedCard>
 
