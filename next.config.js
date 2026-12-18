@@ -5,9 +5,13 @@
  * domínio público do bucket R2. Lidos no build: passe CMS_URL e
  * CMS_MEDIA_URL também como build args no Docker.
  */
-const remoteOrigins = [process.env.CMS_URL, process.env.CMS_MEDIA_URL || 'https://storage.sandrocarvalho.com.br']
-  .filter(Boolean)
-  .map((url) => new URL(/** @type {string} */ (url)))
+// O domínio padrão do bucket entra sempre: se CMS_MEDIA_URL apontar para outro
+// host (ou vier de um build arg), as imagens de storage.* continuam liberadas.
+const remoteOrigins = [
+  ...new Set(
+    [process.env.CMS_URL, process.env.CMS_MEDIA_URL, 'https://storage.sandrocarvalho.com.br'].filter(Boolean),
+  ),
+].map((url) => new URL(/** @type {string} */ (url)))
 
 // Dev com a API local (CMS_URL=http://localhost:...): o otimizador do Next
 // bloqueia IPs privados por segurança (SSRF). Libera só nesse caso.
