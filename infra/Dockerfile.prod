@@ -51,6 +51,14 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# As mesmas URLs do build também em runtime: o ISR busca o conteúdo no CMS
+# com o servidor rodando. São públicas; o compose do servidor pode sobrescrever.
+# REVALIDATE_SECRET é segredo e NÃO entra na imagem: vem do .env do servidor.
+ARG CMS_URL=""
+ARG CMS_MEDIA_URL="https://storage.sandrocarvalho.com.br"
+ENV CMS_URL=$CMS_URL
+ENV CMS_MEDIA_URL=$CMS_MEDIA_URL
+
 # Usuário não-root (boa prática)
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
