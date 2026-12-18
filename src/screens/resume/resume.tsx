@@ -1,15 +1,15 @@
 import { ArrowDownToLine, Award, GithubIcon, GraduationCap, Languages, LinkedinIcon, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { Dictionary } from "@/i18n/dictionaries";
-import { EXPERIENCE_DATA, RESUME_CONTACT, STACK_GROUPS, type ExperienceId, type StackGroupId } from "@/i18n/resume-data";
+import type { StackGroupId } from "@/i18n/resume-data";
+import type { ResumeView } from "@/lib/cms/content";
 import { AnimatedCard } from "../components/animated-card";
 import { TodoText } from "../components/todo-text";
 import { CountUp } from "./count-up";
 import { TechChip } from "./tech-chip";
 import { Timeline } from "./timeline";
 
-type T = Dictionary["resume"];
+type T = ResumeView;
 
 /** Mesmo "card base" dos cards da home */
 const CARD = "relative w-full overflow-hidden isolate rounded-[2rem] bg-[#131311] border border-white/5 p-6 md:p-12";
@@ -78,15 +78,15 @@ function HeroCard({ t }: { t: T }) {
           {t.location}
         </span>
         <span className="flex gap-1">
-          <Link href={RESUME_CONTACT.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+          <Link href={t.contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
             className="group rounded-md p-2 transition-colors duration-200 hover:bg-[#0a66c2]">
             <LinkedinIcon className="size-5 group-hover:fill-white" />
           </Link>
-          <Link href={RESUME_CONTACT.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          <Link href={t.contact.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
             className="group rounded-full p-2 transition-colors duration-200 hover:bg-black">
             <GithubIcon className="size-5 group-hover:fill-white" />
           </Link>
-          <Link href={`mailto:${RESUME_CONTACT.email}`} aria-label="E-mail"
+          <Link href={`mailto:${t.contact.email}`} aria-label="E-mail"
             className="rounded-md p-2 transition-colors duration-200 hover:bg-white hover:text-[#1593df]">
             <Mail className="size-5" />
           </Link>
@@ -129,7 +129,7 @@ function ExperienceCard({ t }: { t: T }) {
       <Timeline>
         <ol className="relative flex flex-col gap-14">
           {t.experience.map((job, i) => {
-            const data = EXPERIENCE_DATA[job.id as ExperienceId];
+            const data = job;
             // Cargos seguidos na mesma empresa: a stack aparece só uma vez, no último
             const showStack = t.experience[i + 1]?.company !== job.company;
             return (
@@ -215,11 +215,11 @@ function StackCard({ t }: { t: T }) {
       </div>
       <SectionTitle>{t.labels.stack}</SectionTitle>
       <div className="flex flex-col gap-6">
-        {(Object.keys(STACK_GROUPS) as StackGroupId[]).map((g) => (
+        {(Object.keys(t.stackItems) as StackGroupId[]).filter((g) => t.stackItems[g].length > 0).map((g) => (
           <div key={g}>
             <h3 className="mb-3 text-xs uppercase tracking-[0.2em] text-white/65">{t.stackGroups[g]}</h3>
             <ul className="flex flex-wrap gap-2">
-              {STACK_GROUPS[g].map((s) => (
+              {t.stackItems[g].map((s) => (
                 <TechChip key={s} item={s} />
               ))}
             </ul>
@@ -293,11 +293,11 @@ function LanguagesCard({ t }: { t: T }) {
 
       <h2 className="mt-10 mb-4 text-lg font-medium text-white">{t.labels.contact}</h2>
       <div className="flex gap-2">
-        <Link href={RESUME_CONTACT.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+        <Link href={t.contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
           className="group border p-3 transition-all duration-300 hover:scale-105 hover:bg-[#0a66c2] hover:text-white">
           <LinkedinIcon className="transition-colors group-hover:fill-white" />
         </Link>
-        <Link href={`mailto:${RESUME_CONTACT.email}`} aria-label="E-mail"
+        <Link href={`mailto:${t.contact.email}`} aria-label="E-mail"
           className="border border-white p-3 transition-all duration-300 hover:scale-105 hover:bg-white hover:text-[#1593df]">
           <Mail />
         </Link>

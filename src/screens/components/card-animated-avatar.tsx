@@ -3,7 +3,7 @@ import { AsciiReveal } from "./ascii-reveal";
 import { TechHighlights } from "./tech-highlights";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-export function CardAnimatedAvatar({ t }: { t: Dictionary["avatar"] }) {
+export function CardAnimatedAvatar({ t, featuredTech }: { t: Dictionary["avatar"]; featuredTech: string[] }) {
     return (
         <AnimatedCard
             glowColor="255, 200, 40"
@@ -26,7 +26,7 @@ export function CardAnimatedAvatar({ t }: { t: Dictionary["avatar"] }) {
                 className="absolute inset-0 z-20 cursor-crosshair"
                 label={t.label}
             >
-                <TechHighlights />
+                <TechHighlights items={featuredTech} />
 
                 {/* Mesma tipografia do "Olá, Eu sou Sandro." (card-animated) */}
                 <span className="absolute top-8 left-8 text-lg font-medium text-white/0 transition-colors duration-700 delay-300

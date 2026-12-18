@@ -59,7 +59,7 @@ Atualizações major disponíveis, que **não** foram aplicadas por exigirem mig
 | PERF-5 | 🟢 | ✅ | `backdrop-blur-lg` removido dos cards opacos (sem efeito visual, só custo de GPU); mantido em contato e HVEX |
 | PERF-6 | 🟡 | ◐ | `prefers-reduced-motion`: respeitado nas partículas e na entrada CSS; falta nas animações GSAP (float do avatar/contato, ScrollTrigger) |
 | PERF-7 | 🟢 | ⬜ | As animações de float GSAP rodam mesmo fora da tela; pausar com `IntersectionObserver` |
-| SEO-1 | 🟡 | ⬜ | Adicionar `app/sitemap.ts` e `app/robots.ts` |
+| SEO-1 | 🟡 | ✅ | `app/sitemap.ts` e `app/robots.ts` (incluem blog e estudos de caso) |
 | SEO-2 | 🟢 | ⬜ | Adicionar JSON-LD do tipo `Person` (nome, cargo, `sameAs` com LinkedIn e GitHub) |
 
 ### Código

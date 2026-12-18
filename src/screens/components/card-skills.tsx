@@ -1,6 +1,6 @@
 import { GraduationCap } from "lucide-react";
 import Image from "next/image";
-import { FEATURED_TECH, TECH_GROUPS, type TechGroupId } from "@/data/tech-stack";
+import type { TechGroupId } from "@/data/tech-stack";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AnimatedCard } from "./animated-card";
 import { TechBadge } from "./tech-badge";
@@ -9,7 +9,7 @@ import { techIcon } from "./tech-icons";
 type T = Dictionary["skills"];
 
 /** Tecnologias: 8 principais em destaque + o restante por categoria */
-export function CardSkills({ t }: { t: T }) {
+export function CardSkills({ t, featured, groups }: { t: T; featured: string[]; groups: Record<TechGroupId, string[]> }) {
     return (
         <AnimatedCard
             glowColor="74, 222, 128"
@@ -34,7 +34,7 @@ export function CardSkills({ t }: { t: T }) {
             <div>
                 <h3 className="mb-4 text-xs uppercase tracking-[0.2em] text-white/65">{t.featured}</h3>
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {FEATURED_TECH.map((slug) => {
+                    {featured.map((slug) => {
                         const icon = techIcon(slug);
                         if (!icon) return null;
                         return (
@@ -54,11 +54,11 @@ export function CardSkills({ t }: { t: T }) {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
-                {(Object.keys(TECH_GROUPS) as TechGroupId[]).map((g) => (
+                {(Object.keys(groups) as TechGroupId[]).filter((g) => groups[g].length > 0).map((g) => (
                     <div key={g}>
                         <h3 className="mb-3 text-xs uppercase tracking-[0.2em] text-white/65">{t.groups[g]}</h3>
                         <ul className="flex flex-wrap gap-2">
-                            {TECH_GROUPS[g].map((s) => (
+                            {groups[g].map((s) => (
                                 <TechBadge key={s} item={s} />
                             ))}
                         </ul>
@@ -70,7 +70,7 @@ export function CardSkills({ t }: { t: T }) {
 }
 
 /** Card de uma linha: o que está estudando agora */
-export function CardLearning({ t }: { t: T }) {
+export function CardLearning({ t, learning }: { t: T; learning: { name: string; url: string } }) {
     return (
         <AnimatedCard
             glowColor="74, 222, 128"
@@ -82,12 +82,12 @@ export function CardLearning({ t }: { t: T }) {
                 <span>
                     {t.learning}{" "}
                     <a
-                        href="https://curso.dev"
+                        href={learning.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-medium text-white underline decoration-emerald-300/60 underline-offset-4 hover:decoration-emerald-300"
                     >
-                        curso.dev
+                        {learning.name}
                     </a>
                 </span>
             </h2>

@@ -1,8 +1,10 @@
 import type { Locale } from "@/i18n/config";
 
 /**
- * Projetos exibidos na home. Para adicionar um novo, inclua um item em
- * `PROJECTS` (a ordem do array é a ordem na página).
+ * Projetos exibidos na home. Fonte principal: coleção `projects` do Payload
+ * (ver src/lib/cms). Este arquivo é o conteúdo padrão, usado quando a API
+ * não está configurada ou fora do ar (e foi a base do seed do CMS).
+ * A ordem do array é a ordem na página.
  *
  * - Textos traduzidos usam `Localized` (pt/en/es).
  * - `stack` aceita slugs do sprite (ver `screens/components/tech-icons.ts`,
@@ -62,6 +64,10 @@ export interface Project {
   status?: "soon";
   liveUrl?: string;
   repoUrl?: string;
+  /** Card grande ao lado de "Atualmente estou trabalhando na…" */
+  featured?: boolean;
+  /** Slug do estudo de caso ligado ao projeto (card largo na home) */
+  caseStudy?: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -69,6 +75,8 @@ export const PROJECTS: Project[] = [
     id: "shield-x",
     name: "Shield-X",
     ownership: "work",
+    featured: true,
+    caseStudy: "shield-x",
     company: "HVEX",
     problem: {
       pt: "Plataforma de integração de ativos inteligentes para concessionárias de energia, com acesso em tempo real a todos os ativos.",

@@ -1,7 +1,8 @@
 /**
  * Liga/desliga partes do site sem apagar código.
- * Para reativar o item "Blog — Em breve" no menu, troque `blog` para true.
+ * Valores padrão: com a API configurada, "Configurações do site" no Payload
+ * (aba Blog → "Mostrar o blog no menu") tem prioridade.
  */
 export const FEATURES = {
-  blog: false,
+  blog: true,
 } as const;

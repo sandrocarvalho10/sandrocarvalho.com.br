@@ -12,6 +12,11 @@ services:
       - "3000"
     environment:
       NODE_ENV: production
+      # API do Payload (ISR busca o conteúdo atualizado em runtime)
+      CMS_URL: ${CMS_URL:-https://api.sandrocarvalho.com.br}
+      CMS_MEDIA_URL: ${CMS_MEDIA_URL:-https://storage.sandrocarvalho.com.br}
+      # Mesmo valor de REVALIDATE_SECRET na API (definir no .env do servidor)
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
 
   nginx:
     container_name: nginx

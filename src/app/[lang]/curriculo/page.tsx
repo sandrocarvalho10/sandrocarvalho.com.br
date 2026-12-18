@@ -3,11 +3,14 @@ import { notFound } from "next/navigation"
 import { htmlLang, isLocale, localePath, locales } from "@/i18n/config"
 import { getDictionary } from "@/i18n/dictionaries"
 import { Footer } from "@/screens/components/footer"
-import { Header } from "@/screens/landingPage/header"
+import { SiteHeader } from "@/screens/landingPage/site-header"
+import { getResume } from "@/lib/cms/content"
 import { Resume } from "@/screens/resume/resume"
 import { ResumePrint } from "@/screens/resume/resume-print"
 
 type Props = { params: Promise<{ lang: string }> }
+
+export const revalidate = 3600
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params
@@ -28,12 +31,13 @@ export default async function ResumePage({ params }: Props) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const t = getDictionary(lang)
+  const resume = await getResume(lang, t)
 
   return (
     <main className="flex flex-col w-full px-4 min-h-screen gap-8 pb-8 print:p-0 print:gap-0">
-      <Header lang={lang} path="/curriculo" t={t.nav} resumePdf={t.resume.pdfFile} />
-      <Resume t={t.resume} />
-      <ResumePrint t={t.resume} />
+      <SiteHeader lang={lang} path="/curriculo" t={t} />
+      <Resume t={resume} />
+      <ResumePrint t={resume} />
       <Footer t={t.footer} />
     </main>
   )

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { htmlLang, localeName, localePath, locales, type Locale, type SitePath } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
-import { FEATURES } from '@/config/features';
 import { Flag } from '../components/flags';
 import { menuItemClass, Popover } from '../components/popover';
 
@@ -15,18 +14,12 @@ interface HeaderProps {
   path: SitePath;
   t: Dictionary['nav'];
   resumePdf: string;
+  /** Mostra "Blog" no menu (Configurações do site no Payload) */
+  showBlog: boolean;
 }
 
 const navLink =
   'text-lg font-light text-white/60 transition-colors hover:text-white focus-visible:text-white outline-none';
-
-function SoonBadge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-950">
-      {children}
-    </span>
-  );
-}
 
 /** Ícone + título + subtítulo de um item do menu "Currículo" */
 function ResumeItem({ icon, title, hint }: { icon: React.ReactNode; title: string; hint: string }) {
@@ -43,11 +36,13 @@ function ResumeItem({ icon, title, hint }: { icon: React.ReactNode; title: strin
   );
 }
 
-export function Header({ lang, path, t, resumePdf }: HeaderProps) {
+export function Header({ lang, path, t, resumePdf, showBlog }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const home = localePath(lang, '/');
   const projectsHref = `${home}#projetos`;
   const resumeHref = localePath(lang, '/curriculo');
+  const blogHref = localePath(lang, '/blog');
+  const inBlog = path === '/blog' || path.startsWith('/blog/');
   const closeMobile = () => setIsOpen(false);
 
   return (
@@ -93,11 +88,10 @@ export function Header({ lang, path, t, resumePdf }: HeaderProps) {
             )}
           </Popover>
 
-          {FEATURES.blog && (
-            <span aria-disabled className="inline-flex items-center gap-2 text-lg font-light text-white/55 cursor-default">
+          {showBlog && (
+            <Link href={blogHref} aria-current={inBlog ? 'page' : undefined} className={`${navLink} aria-[current=page]:text-white`}>
               {t.blog}
-              <SoonBadge>{t.soon}</SoonBadge>
-            </span>
+            </Link>
           )}
         </nav>
 
@@ -169,11 +163,10 @@ export function Header({ lang, path, t, resumePdf }: HeaderProps) {
               <ResumeItem icon={<Sparkles className="size-4" />} title={t.interactive} hint={t.interactiveHint} />
             </Link>
 
-            {FEATURES.blog && (
-              <span aria-disabled className={`${menuItemClass} text-white/55 hover:bg-transparent hover:text-white/55`}>
+            {showBlog && (
+              <Link href={blogHref} onClick={closeMobile} aria-current={inBlog ? 'page' : undefined} className={menuItemClass}>
                 {t.blog}
-                <SoonBadge>{t.soon}</SoonBadge>
-              </span>
+              </Link>
             )}
 
             <div className="mt-2 flex gap-2 border-t border-white/10 px-1 pt-3" aria-label={t.language} role="group">

@@ -7,6 +7,7 @@ Portfólio pessoal de Sandro Carvalho, feito em Next.js e publicado em https://s
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Stack, estrutura de pastas, renderização, SEO |
 | [DESIGN.md](./DESIGN.md) | Linguagem visual, tokens, componentes, grid |
 | [DEPLOY.md](./DEPLOY.md) | Ambiente local, Docker, CI/CD, Nginx e SSL |
+| [CMS.md](./CMS.md) | Integração com o Payload (conteúdo, blog, cache, variáveis) |
 | [ANALISE.md](./ANALISE.md) | Pontos de atenção e backlog de melhorias |
 
 ## Início rápido

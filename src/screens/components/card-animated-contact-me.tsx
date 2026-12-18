@@ -6,13 +6,18 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import { AnimatedCard } from "./animated-card";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { RESUME_CONTACT } from "@/i18n/resume-data";
 import { CopyButton } from "./copy-button";
 
 const linkBtn =
     "inline-flex items-center gap-2 border border-white px-3 py-2 text-sm font-medium text-white transition-colors duration-300 backdrop-blur-[3px] outline-none focus-visible:ring-2 focus-visible:ring-white";
 
-export function CardAnimatedContactMe({ t }: { t: Dictionary["contact"] }) {
+export function CardAnimatedContactMe({
+    t,
+    contact: RESUME_CONTACT,
+}: {
+    t: Dictionary["contact"];
+    contact: { email: string; linkedin: string; github: string };
+}) {
     const imgRef = useRef<HTMLImageElement>(null);
 
     useLayoutEffect(() => {

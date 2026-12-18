@@ -18,8 +18,11 @@ export interface CaseStudy {
   sections: Record<CaseStudySectionId, Localized[]>;
   /** Slugs do sprite ou texto livre */
   stack: string[];
+  /** Sobrescreve título/descrição/imagem nas buscas e redes sociais */
+  seo?: { title?: Localized; description?: Localized; image?: string };
 }
 
+/** Conteúdo padrão (sem API). Fonte principal: coleção `case-studies` do Payload */
 export const SHIELD_X: CaseStudy = {
   slug: "shield-x",
   name: "Shield-X",
@@ -68,3 +71,5 @@ export const SHIELD_X: CaseStudy = {
   // TODO: confirmar a stack exata do Shield-X (hoje: a stack da HVEX no currículo)
   stack: ["react", "nextdotjs", "typescript", "docker"],
 };
+
+export const CASE_STUDIES: CaseStudy[] = [SHIELD_X];
