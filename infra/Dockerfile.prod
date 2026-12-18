@@ -57,7 +57,9 @@ RUN addgroup --system --gid 1001 nodejs \
 
 # Apenas o necessário para rodar
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next ./.next
+# .next precisa ser do usuário nextjs: o Next grava ali o cache de imagens
+# (.next/cache/images) e as páginas regeradas pelo ISR
+COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 
