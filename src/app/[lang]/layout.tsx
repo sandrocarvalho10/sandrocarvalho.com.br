@@ -9,11 +9,12 @@ import { getSiteSettings } from '@/lib/cms/content'
 
 type Props = { params: Promise<{ lang: string }> }
 
-// Gera as 3 versões no build; qualquer outro prefixo vira 404
+// Gera as 3 versões no build. Idioma desconhecido vira 404 pelo notFound()
+// do layout. Não usar `dynamicParams = false` aqui: ele vale também para as
+// rotas filhas e bloqueia posts/estudos de caso criados no CMS depois do build.
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
 }
-export const dynamicParams = false
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params
