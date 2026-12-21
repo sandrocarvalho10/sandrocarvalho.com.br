@@ -16,6 +16,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # CMS_URL e CMS_MEDIA_URL são variáveis deste ambiente
+    environment: Production
 
     steps:
       # =========================
